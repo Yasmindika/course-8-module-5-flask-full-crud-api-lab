@@ -2,7 +2,6 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-# Simulated data
 class Event:
     def __init__(self, id, title):
         self.id = id
@@ -11,13 +10,13 @@ class Event:
     def to_dict(self):
         return {"id": self.id, "title": self.title}
 
-# In-memory "database"
+# act as database
 events = [
     Event(1, "Tech Meetup"),
     Event(2, "Python Workshop")
 ]
 
-# Create a new event from JSON input
+#create an new event
 @app.route("/events", methods=["POST"])
 def create_event():
     data = request.get_json()
@@ -25,13 +24,13 @@ def create_event():
     new_id = len(events) + 1
     new_event = Event(new_id, data["title"])
 
-    events.append(new_event)
+    events.append(new_event) # to add to list
 
     return jsonify(new_event.to_dict()), 201
 
 
-# Update the title of an existing event
-@app.route("/events/<int:event_id>", methods=["PATCH"])
+# Update the name of an existing event
+@app.route("/events/<int:event_id>", methods=["PATCH"]) #which event to be updated
 def update_event(event_id):
     data = request.get_json()
 
@@ -43,7 +42,7 @@ def update_event(event_id):
     return jsonify({"error": "Event not found"}), 404
 
 
-# Remove an event from the list
+# Delete an event from the list
 @app.route("/events/<int:event_id>", methods=["DELETE"])
 def delete_event(event_id):
     for event in events:
